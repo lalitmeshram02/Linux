@@ -1,0 +1,320 @@
+Linux 
+- Linux is an open-source operating system (OS).
+- Like Windows or macOS, it manages hardware (CPU, memory, storage, network) and lets you run applications.
+- Based on Unix principles.
+- Created by Linus Torvalds in 1991.
+- Linux is free and open-source, so anyone can use, modify, and distribute it.
+- free, open-source, Unix-like OS → powerful, secure, and runs everything from your phone to the biggest supercomputers in the world.
+
+
+
+Kernel
+- The “brain” of Linux.
+- Controlling the hardware access
+- Manages hardware resources (CPU, RAM, I/O, devices).
+
+Shell:
+ - Command-line interface (CLI) to talk to the kernel.
+
+
+
+Virtualization:
+  - Spliting a physical resources into as many as logical resources
+  - it allows multiple virtual machines (VMs) to run on a single physical machine.
+  - it provide hardware level virtualization 
+  - Running multiple virtual machines on a single physical machine, managed by a hypervisor, to save cost, increase efficiency, and provide flexibility.
+  - All running simultaneously on the same hardware
+
+*** A hypervisor is a software (or firmware) layer that allows you to create and run virtual machines (VMs) on a physical machine.
+    A hypervisor is the software that enables virtualization by running multiple virtual machines on one physical server.
+
+
+Types of Hypervisors
+
+Type 1 (Bare Metal): Runs directly on hardware.
+- Runs directly on the hardware (no host OS needed).
+- Faster, more secure, used in production data centers.
+Examples: VMware ESXi, Microsoft Hyper-V, KVM, Xen
+
+Type 2 (Hosted): Runs on top of an OS.
+- Runs on top of a host operating system.
+
+Examples: VirtualBox, VMware Workstation.
+
+
+
+===========================================================================================================================================================================================================
+
+Linux File Hierarchy Structure.
+
+In Linux, everything is organized into a tree structure starting from the root directory /.
+
+/
+├── bin
+├── boot
+├── dev
+├── etc
+├── home
+├── lib / lib64
+├── media
+├── mnt
+├── opt
+├── proc
+├── root
+├── run
+├── sbin
+├── srv
+├── sys
+├── tmp
+├── usr
+└── var
+
+
+
+/ (Root)
+- The top-level directory of Linux.
+- All other files and directories exist under /
+
+
+/bin
+Contains essential user binaries (commands needed to boot and repair the system).
+Examples: ls, cp, mv, cat, echo.
+
+
+/boot
+Contains boot loader files (kernel, initrd, GRUB).
+Example: vmlinuz (Linux kernel), grub.cfg.
+
+
+/dev
+Stores device files (virtual files representing hardware).
+Examples: /dev/sda (hard disk), /dev/tty (terminal).
+
+
+/etc
+Contains configuration files for the system and applications.
+Examples: /etc/passwd, /etc/ssh/sshd_config.
+
+
+/home
+Home directories for normal users.
+Example: /home/lalit, /home/john.
+
+
+/lib and /lib64
+Libraries needed by system programs in /bin and /sbin.
+Similar to DLLs in Windows.
+
+
+/media
+Mount point for removable media (USB, CD/DVD).
+
+
+/mnt
+Temporary mount point for filesystems.
+Used by admins for manual mounting.
+
+
+/opt
+For optional/additional software packages.
+Example: /opt/google/chrome/.
+
+
+/proc
+Virtual filesystem containing process and kernel info.
+Example: /proc/cpuinfo, /proc/meminfo.
+
+
+/root
+Home directory of the root user (superuser).
+
+
+/run
+Stores runtime data (e.g., process IDs, sockets).
+
+
+/sbin
+Contains system binaries (admin commands).
+Examples: shutdown, reboot, fdisk.
+
+
+/srv
+Service data (used by FTP, HTTP servers).
+
+
+/sys
+Contains information about devices, drivers, kernel.
+
+
+/tmp
+Temporary files.
+Cleared on reboot.
+
+
+
+/usr
+User applications and binaries (second most important after /).
+Subdirectories:
+/usr/bin → non-essential user commands
+/usr/sbin → non-essential system binaries
+/usr/lib → libraries
+/usr/local → locally compiled software
+
+
+
+/var
+Variable files that change frequently.
+Examples:
+/var/log → system logs
+/var/spool → print/mail queue
+/var/tmp → temp files
+
+
+============================================================================================================================================================================================================
+User Management in Linux
+
+Linux is a multi-user OS. Managing users, groups, and permissions is essential for security and administration.
+
+/etc/passwd → stores user account details
+/etc/shadow → stores encrypted passwords
+/etc/group → stores group details
+
+
+* Add a new user
+
+#useradd username  =========> Creates a new user.
+
+eg: #useradd -m -s /bin/bash -c "User Full Name" -G developers lalit
+
+-m → create home directory
+-s → specify shell
+-c → comment/description
+-G → add to supplementary group
+
+
+#passwd username  =====> Set password for user
+
+
+#userdel username  ======> Delete a user
+
+#userdel -r username  =====> Delete a user with home directory
+
+#usermod options username    =====> Modify an existing user
+usermod -s /bin/zsh lalit        # Change shell
+usermod -d /home/newhome lalit   # Change home directory
+usermod -aG sudo lalit           # Add user to group
+
+
+View user info
+#id username
+#groups username
+#whoami
+#finger username   # (if installed)
+
+
+
+#groupadd groupname   ======> Add a group
+eg: #groupadd TVT
+
+
+#groupdel groupname  =======> Delete a group
+eg: #groupdel TVT
+
+
+#groupmod -n newname oldname  =====> Modify a group
+
+
+#usermod -aG groupname username  ====> Add user to group
+eg: #usermod -aG TVT lalit
+  -a append
+
+#groups username  =====> Check groups of a user
+
+
+#su - username   ====> Switch user
+
+
+#who or #w    =====> Who is logged in
+
+#whoami  =====> Check current user
+
+#last   ======> Last login info
+
+
+
+======================================================================================================================================================================================================================
+
+Linux File Permission Basics
+
+Every file/directory in Linux has 3 types of permissions for 3 types of users:
+
+| User Type | Symbol | Description               |
+| --------- | ------ | ------------------------- |
+| Owner     | u      | File owner                |
+| Group     | g      | Users in the file's group |
+| Others    | o      | Everyone else             |
+
+
+
+
+| Permission Type | Symbol | Description                        |
+| --------------- | ------ | ---------------------------------- |
+| Read            | r      | Can read the file / list directory |
+| Write           | w      | Can modify the file / directory    |
+| Execute         | x      | Can execute file / enter directory |
+
+
+
+
+
+===============================================================================================================================================================================================================
+Create a Repository:
+
+
+#cd /etc/yum.repos.d/
+#ll
+
+#vim local.repo (create this file)
+
+[BASEID]
+name=BaseOS
+baseurl=file:///run/media/lalit/RHEL-9-1-0-BaseOS-x86_64/BaseOS
+gpgcheck=0
+enabled=1
+
+[APPID]
+name=Apps
+baseurl=file:///run/media/lalit/RHEL-9-1-0-BaseOS-x86_64/AppStream
+gpgcheck=0
+enabled=1
+
+:wq!
+
+#dnf repolist all
+
+O/p : Showing status enabled
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Online Repository:
+
+[BASEID]
+name=BaseOS
+baseurl=http://workstation/DVD/BaseOS
+gpgcheck=0
+enabled=1
+
+[APPID]
+name=Apps
+baseurl=http://workstation/DVD/AppStream
+gpgcheck=0
+enabled=1
+
+:wq!
+
+#dnf repolist all
+
+O/p : Showing status enabled
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
